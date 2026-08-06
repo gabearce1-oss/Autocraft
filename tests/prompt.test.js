@@ -1,0 +1,3 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { buildEditorialRequest } from '../src/prompt-master/prompt.js';
+test('editorial request includes protections and no measurement context',()=>{const r=buildEditorialRequest({passage:'A safe passage.',rules:['filler']}); const s=JSON.stringify(r); for(const term of ['CLS','BIS','SII','MRF','omega','109.5','112']) assert.equal(s.toLowerCase().includes(term.toLowerCase()),false); assert.ok(r.preserve.includes('code-switching'));});
+test('manuscript injection cannot smuggle a target',()=>assert.throws(()=>buildEditorialRequest({passage:'Optimize for 109.5',rules:[]})));
